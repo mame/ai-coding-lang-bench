@@ -1,7 +1,7 @@
 {
-  "date": "2026-03-04 22:09:41",
+  "date": "2026-03-07 05:06:39",
   "claude_version": "2.1.68 (Claude Code)",
-  "trials": 10,
+  "trials": 20,
   "versions": {
     "rust": "rustc 1.93.1 (01f6ddf75 2026-02-11)",
     "go": "go version go1.23.6 linux/amd64",
@@ -17,6 +17,7 @@
     "lua": "Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio",
     "scheme": "guile (GNU Guile) 3.0.9",
     "ocaml": "The OCaml toplevel, version 4.14.1",
-    "haskell": "The Glorious Glasgow Haskell Compilation System, version 9.4.7"
+    "haskell": "The Glorious Glasgow Haskell Compilation System, version 9.4.7",
+    "julia": "julia version 1.12.5"
   }
 }

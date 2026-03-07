@@ -15,6 +15,7 @@ LOGS_DIR    = File.join(BASE_DIR, 'logs')
 
 GO_DIR = File.join(Dir.home, '.local', 'go')
 NPM_PREFIX = File.join(Dir.home, '.local', 'npm')
+CLAUDE_BIN = ENV['CLAUDE_BIN'] || 'claude'
 
 LANGUAGES = {
   'rust'        => { exts: %w[rs],     version_cmd: 'rustc --version' },
@@ -36,6 +37,7 @@ LANGUAGES = {
   'scheme'      => { exts: %w[scm],    version_cmd: 'guile --version | head -1' },
   'ocaml'       => { exts: %w[ml mli], version_cmd: 'ocaml --version' },
   'haskell'     => { exts: %w[hs],     version_cmd: 'ghc --version' },
+  'julia'       => { exts: %w[jl],    version_cmd: 'julia --version' },
 }
 
 TRIALS = 3
@@ -165,7 +167,7 @@ end
 
 def run_claude(prompt, dir:, log_path: nil)
   env_prefix = "unset CLAUDECODE && export PATH=#{extra_path}:$PATH && "
-  cmd = "#{env_prefix}claude -p #{Shellwords.escape(prompt)} --dangerously-skip-permissions --output-format json"
+  cmd = "#{env_prefix}#{CLAUDE_BIN} -p #{Shellwords.escape(prompt)} --dangerously-skip-permissions --output-format json"
 
   puts "  Running Claude..."
   start_time = Time.now
@@ -213,7 +215,7 @@ puts 'Claude Code Language Benchmark'
 puts '=' * 60
 puts
 
-claude_version_result = run_cmd('claude --version 2>/dev/null || echo unknown')
+claude_version_result = run_cmd("#{CLAUDE_BIN} --version 2>/dev/null || echo unknown")
 claude_version = claude_version_result[:stdout].strip
 
 puts "Claude Version: #{claude_version}"

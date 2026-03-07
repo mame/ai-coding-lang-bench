@@ -32,7 +32,7 @@ plt.rcParams.update({
 # Each group is separated by a gap in the plot.
 LANG_GROUPS = [
     # Dynamic
-    ["ruby", "python", "javascript", "perl", "lua"],
+    ["ruby", "python", "javascript", "perl", "lua", "julia"],
     # Dynamic + type checker
     ["ruby/steep", "python/mypy"],
     # Static (imperative)
@@ -60,6 +60,7 @@ LANG_LABELS = {
     "java": "Java",
     "ocaml": "OCaml",
     "haskell": "Haskell",
+    "julia": "Julia",
 }
 
 # Colour palette
@@ -84,6 +85,8 @@ PALETTE = {
     "scheme":      "#888888",
     "ocaml":       "#A0A0A0",
     "haskell":     "#606060",
+    # Dynamic (JIT)
+    "julia":       "#9558B2",
 }
 DEFAULT_COLOUR = "#999999"
 

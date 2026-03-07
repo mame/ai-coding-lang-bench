@@ -1,6 +1,6 @@
 # Which Programming Language Is Best for AI Coding Agents?
 
-A quantitative benchmark comparing how efficiently [Claude Code](https://docs.anthropic.com/en/docs/claude-code) generates code across 13 programming languages.
+A quantitative benchmark comparing how efficiently [Claude Code](https://docs.anthropic.com/en/docs/claude-code) generates code across 16 programming languages.
 
 For a detailed discussion, see the blog post: [Which Programming Language Is Best for Claude Code?](https://dev.to/mame/which-programming-language-is-best-for-claude-code-508a) / [日本語版](https://zenn.dev/mametter/articles/3e8580ec034201)
 
@@ -27,7 +27,7 @@ The prompt is simply: "Read [SPEC-v1.txt](./SPEC-v1.txt), implement it, and make
 
 | Category | Languages |
 |----------|-----------|
-| Dynamic | Python, Ruby, JavaScript, Perl, Lua |
+| Dynamic | Python, Ruby, JavaScript, Perl, Lua, Julia |
 | Dynamic + type checker | Python/mypy, Ruby/Steep |
 | Static | TypeScript, Go, Rust, C, Java |
 | Functional | Scheme (dynamic), OCaml (static), Haskell (static) |
@@ -54,9 +54,10 @@ Each language was run **20 times**. A custom hash algorithm (not SHA-256) is use
 | Lua | 40/40 | 143.6s ± 43.0s | $0.58 | 398 |
 | C | 40/40 | 155.8s ± 40.9s | $0.74 | 517 |
 | Haskell | 39/40 | 174.0s ± 44.2s | $0.74 | 224 |
+| Julia | 40/40 | 186.0s ± 34.0s | $0.46 | 271 |
 | Ruby/Steep | 40/40 | 186.6s ± 69.7s | $0.84 | 304 |
 
-Out of 600 runs (15 configurations × 2 phases × 20 trials), only 3 failed: Rust (2) and Haskell (1).
+Out of 640 runs (16 configurations × 2 phases × 20 trials), only 3 failed: Rust (2) and Haskell (1).
 
 ### Total Time and Cost (v1 + v2)
 

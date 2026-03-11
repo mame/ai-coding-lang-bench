@@ -1,0 +1,38 @@
+{
+  "models": {
+    "opus": {
+      "display_name": "Claude Opus 4",
+      "env": {
+        "ANTHROPIC_MODEL": "claude-opus-4-20250514"
+      }
+    },
+    "qwen3.5-plus": {
+      "display_name": "Qwen 3.5 Plus",
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic",
+        "ANTHROPIC_MODEL": "qwen3.5-plus"
+      }
+    },
+    "glm-5": {
+      "display_name": "GLM-5",
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic",
+        "ANTHROPIC_MODEL": "glm-5"
+      }
+    },
+    "kimi-k2.5": {
+      "display_name": "Kimi K2.5",
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic",
+        "ANTHROPIC_MODEL": "kimi-k2.5"
+      }
+    },
+    "MiniMax-M2.5": {
+      "display_name": "MiniMax M2.5",
+      "env": {
+        "ANTHROPIC_BASE_URL": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic",
+        "ANTHROPIC_MODEL": "MiniMax-M2.5"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+# AI Codex Configuration
+# This file defines the available AI codexes for the benchmark
+
+codexes:
+  claude:
+    enabled: true
+    class: ClaudeCodex
+    description: >
+      Claude Code CLI adapter. Orchestrates Anthropic's agentic 
+      command-line tool with advanced JSON output parsing and 
+      automatic environment path management.
+    config:
+      # Path additions for local toolchains (Go, npm, etc.)
+      extra_path: "$HOME/.local/go/bin:$HOME/.local/npm/bin"
+      
+      # Execution constraints
+      timeout_seconds: 1200
+      cooldown_seconds: 1.0
+
+  gemini:
+    enabled: true
+    class: GeminiCodex
+    description: >
+      Google's Gemini 3.1 Flash-Lite model optimized for extreme speed 
+      and efficient code generation at a low cost ($0.25/1M input).
+    config:
+      # API Credentials (Loaded from environment variables for security)
+      api_key: "${GOOGLE_API_KEY}"
+      api_endpoint: "https://generativelanguage.googleapis.com/v1beta/models"
+      
+      # Model Identifiers
+      model: "gemini-3.1-flash-lite-preview"
+      
+      # Runtime and Performance Settings
+      cooldown_seconds: 1.2
+      timeout_seconds: 600
+
+      # Explicit pricing for cost accounting (USD per 1M tokens)
+      # These values are picked up by the calculate_cost method in GeminiCodex
+      price_input_1m: 0.25
+      price_output_1m: 1.50
+
+  aider:
+    enabled: false
+    class: AiderCodex
+    description: >
+      CLI-based autonomous coding agent. Uses local 'aider' installation 
+      to perform multi-file edits via command-line orchestration.
+    config:
+      # API Credentials
+      gemini_api_key: "${GOOGLE_API_KEY}"
+      
+      # Model and Execution Metadata
+      model: "gemini/gemini-2.0-flash"
+      python_bin: "py -3.12"
+      
+      # Runtime Behavior
+      edit_format: "whole"
+      cooldown_seconds: 2.0
+      timeout_seconds: 600
+
+  openai:
+    enabled: true
+    class: OpenAICodex
+    description: "OpenAI API adapter (OpenAI Compatible) - Multi-Language Production Grade"
+    config:
+      # API Credentials (Loaded from environment variables for security)
+      api_key: "${OPENAI_API_KEY}"
+      api_endpoint: "https://api.openai.com/v1/chat/completions"
+      organization: "${OPENAI_ORG_ID}" 
+      project: "${OPENAI_PROJECT_ID}"
+      
+      # Model Identifiers
+      model: "gpt-4o-mini"
+      
+      # Runtime and Performance Settings
+      cooldown_seconds: 0.5
+      timeout_seconds: 1200
+      max_output_tokens: 4096
+
+      # Explicit pricing for cost accounting (USD per 1M tokens)
+      # Based on your provided rates for GPT-4o-mini:
+      price_input_1m: 0.15
+      price_cached_input_1m: 0.075
+      price_output_1m: 0.60
+  
+  groq:
+    enabled: true
+    class: GroqCodex
+    description: "Groq API adapter (OpenAI Compatible) - Multi-Language Production Grade"
+    config:
+      api_endpoint: "https://api.groq.com/openai/v1/chat/completions"
+      api_key: "${GROQ_API_KEY}"
+      model: "moonshotai/kimi-k2-instruct-0905"
+      cooldown_seconds: 1.5
+      price_input_1m: 0.08
+      price_output_1m: 0.24
+
+  # =========================================================================
+  # PLANNED CODEXES (Templates - uncomment and configure to enable)
+  # =========================================================================
+
+  # DeepSeek (V3.2, R1)
+  # Priority: HIGH | Status: Planned
+  # Cost: $0.27/1M tokens (cheapest!) | Free tier: Yes (limited)
+  # deepseek:
+  #   enabled: false
+  #   class: DeepSeekCodex
+  #   config:
+  #     api_key: "${DEEPSEEK_API_KEY}"
+  #     model: "deepseek-v3.2"  # Options: deepseek-v3.2, deepseek-r1
+  #     api_endpoint: "https://api.deepseek.com/v1"
+
+  # Qwen (3 Coder, 3.5)
+  # Priority: MEDIUM | Status: Planned
+  # SWE-Bench Leader (76.4%) | Cost: TBD
+  # qwen:
+  #   enabled: false
+  #   class: QwenCodex
+  #   config:
+  #     api_key: "${ALIBABA_API_KEY}"
+  #     model: "qwen-3.5"  # Options: qwen-3-coder, qwen-3.5
+  #     region: "us-west-1"  # Alibaba Cloud region
+
+  # Cline (CLI mode)
+  # Priority: MEDIUM | Status: Planned
+  # 4M+ installations | Supports: Claude, GPT, etc.
+  # cline:
+  #   enabled: false
+  #   class: ClineCodex
+  #   config:
+  #     backend_model: "claude-opus"
+  #     api_key: "${CLINE_API_KEY}"
+  #     cline_path: "cline"
+
+  # Grok 3 (xAI)
+  # Priority: MEDIUM | Status: Planned
+  # SWE-Bench: 79.4% | Open weight
+  # grok:
+  #   enabled: false
+  #   class: GrokCodex
+  #   config:
+  #     api_key: "${XAI_API_KEY}"
+  #     model: "grok-3"
+  #     api_endpoint: "https://api.x.ai/v1"
+
+  # Ollama (Self-hosted models)
+  # Priority: LOW | Status: Planned
+  # Supports: Llama, Mistral, CodeLlama, etc.
+  # ollama:
+  #   enabled: false
+  #   class: OllamaCodex
+  #   config:
+  #     model: "llama4:405b"  # Or mistral-large, codellama, etc.
+  #     api_endpoint: "http://localhost:11434"  # Local Ollama server
+
+  # Goose (Agentic CLI)
+  # Priority: LOW | Status: Planned
+  # Features: Autonomous, MCP support
+  # goose:
+  #   enabled: false
+  #   class: GooseCodex
+  #   config:
+  #     backend_model: "claude-opus"
+  #     api_key: "${GOOSE_API_KEY}"
+  #     goose_path: "goose"
+
+  # =========================================================================
+  # Additional Models (Lower Priority)
+  # =========================================================================
+
+  # GLM-4.7 Thinking (Zhipu AI) - LiveCodeBench leader (89%)
+  # Mistral Large 3 - 675B open-weight
+  # Llama 4 Maverick - 400B open-source
+  # Devstral 2 - Code-focused 123B
+  # See ROADMAP.md for complete list
+
+# Default codex to use when --codex flag is not specified
+default: claude

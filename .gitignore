@@ -1,2 +1,5 @@
 generated/
-logs/
+artifacts/generated/
+.env
+config/codexes.local.yml
+_doc/
